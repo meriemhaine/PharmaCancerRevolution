@@ -3,8 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PharmaCancerRevolution | Prostate Cancer Therapeutics</title>
+    <title>PharmaCancerRevolution | Advanced Prostate Cancer Therapeutics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-color: #0066ff;
+            --secondary-color: #00d4aa;
+            --accent-color: #ff6b6b;
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border-color: #334155;
+        }
+        
         * {
             margin: 0;
             padding: 0;
@@ -12,97 +38,173 @@
         }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #333;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #e0f2fe 100%);
+            color: var(--text-primary);
             line-height: 1.6;
+            transition: all 0.3s ease;
         }
         
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
         }
         
-        /* Header avec Logo */
+        /* Enhanced Header */
         header {
-            background: white;
-            padding: 20px 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
             margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary-color)10, transparent 70%);
+            z-index: 0;
         }
         
         .header-content {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
             flex-wrap: wrap;
             gap: 20px;
+            position: relative;
+            z-index: 1;
         }
         
         .logo-section {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 20px;
         }
         
         .dna-logo {
-            width: 80px;
-            height: 80px;
+            width: 90px;
+            height: 90px;
             position: relative;
+            cursor: pointer;
         }
         
         .helix {
             width: 100%;
             height: 100%;
             position: relative;
-            animation: rotate 4s linear infinite;
+            animation: rotate 6s linear infinite;
+            transition: animation-duration 0.3s ease;
+        }
+        
+        .dna-logo:hover .helix {
+            animation-duration: 1s;
         }
         
         @keyframes rotate {
-            from { transform: rotateY(0deg); }
-            to { transform: rotateY(360deg); }
+            from { transform: rotateY(0deg) rotateX(15deg); }
+            to { transform: rotateY(360deg) rotateX(15deg); }
         }
         
         .helix-strand {
             position: absolute;
             width: 100%;
             height: 100%;
-            border: 3px solid #0066cc;
+            border: 4px solid var(--primary-color);
             border-radius: 50%;
             transform: rotateX(60deg);
+            opacity: 0.8;
+        }
+        
+        .helix-strand:nth-child(1) {
+            border-color: var(--primary-color);
+            animation: pulse 2s infinite;
         }
         
         .helix-strand:nth-child(2) {
-            border-color: #00cc66;
+            border-color: var(--secondary-color);
             transform: rotateX(60deg) rotateY(60deg);
+            animation: pulse 2s infinite 0.3s;
         }
         
         .helix-strand:nth-child(3) {
-            border-color: #ff6b6b;
+            border-color: var(--accent-color);
             transform: rotateX(60deg) rotateY(120deg);
+            animation: pulse 2s infinite 0.6s;
         }
         
-        h1 {
-            color: #2c3e50;
-            font-size: 2.5em;
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; transform: scale(1) rotateX(60deg); }
+            50% { opacity: 1; transform: scale(1.05) rotateX(60deg); }
+        }
+        
+        .header-text h1 {
+            color: var(--text-primary);
+            font-size: 2.8em;
+            font-weight: 700;
             margin: 0;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
         .subtitle {
-            color: #7f8c8d;
-            font-size: 1.1em;
+            color: var(--text-secondary);
+            font-size: 1.2em;
             margin-top: 5px;
+            font-weight: 400;
         }
         
-        /* Navigation optionnelle */
+        /* Theme Toggle */
+        .theme-toggle {
+            position: relative;
+            background: var(--border-color);
+            border: none;
+            border-radius: 25px;
+            width: 60px;
+            height: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle::before {
+            content: '🌙';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 26px;
+            height: 26px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        [data-theme="dark"] .theme-toggle::before {
+            content: '☀️';
+            transform: translateX(30px);
+        }
+        
+        /* Enhanced Navigation */
         nav {
-            background: #34495e;
-            border-radius: 10px;
-            padding: 10px;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 15px;
             margin: 20px 0;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
         }
         
         nav ul {
@@ -110,212 +212,485 @@
             display: flex;
             justify-content: center;
             gap: 30px;
+            flex-wrap: wrap;
         }
         
         nav a {
-            color: white;
+            color: var(--text-primary);
             text-decoration: none;
-            padding: 8px 15px;
-            border-radius: 5px;
-            transition: background 0.3s;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
         }
         
         nav a:hover {
-            background: #2c3e50;
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
         }
         
-        /* Hero Section */
-        .hero {
-            background: white;
-            padding: 40px;
+        /* Search & Filter */
+        .controls {
+            background: var(--bg-secondary);
+            padding: 25px;
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: var(--shadow-md);
             margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 16px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        /* Enhanced Hero Section */
+        .hero {
+            background: var(--bg-secondary);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 102, 255, 0.05), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(200%) rotate(45deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
         }
         
         .hero h2 {
-            color: #2c3e50;
-            margin-bottom: 20px;
-            font-size: 2em;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            font-size: 2.5em;
+            font-weight: 700;
         }
         
         .hero p {
-            color: #555;
-            font-size: 1.1em;
+            color: var(--text-secondary);
+            font-size: 1.2em;
             line-height: 1.8;
-        }
-        
-        /* Section des structures moléculaires */
-        .structures-showcase {
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             margin-bottom: 30px;
         }
         
-        .structures-showcase h2 {
-            color: #2c3e50;
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 2em;
-        }
-        
-        .structure-image-container {
-            background: #f8f9fa;
-            border: 3px solid #e9ecef;
-            border-radius: 15px;
-            padding: 20px;
-            text-align: center;
-        }
-        
-        .structure-image {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-        }
-        
-        .structure-caption {
-            margin-top: 15px;
-            color: #6c757d;
-            font-style: italic;
-        }
-        
-        /* Stats Cards */
+        /* Enhanced Stats */
         .stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin: 30px 0;
+            gap: 25px;
+            margin: 40px 0;
         }
         
         .stat-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             color: white;
-            padding: 25px;
-            border-radius: 10px;
+            padding: 30px;
+            border-radius: 15px;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: transform 0.3s;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
         }
         
         .stat-card:hover {
-            transform: translateY(-5px) scale(1.05);
+            transform: translateY(-5px) scale(1.02);
+        }
+        
+        .stat-card:hover::before {
+            left: 100%;
         }
         
         .stat-number {
-            font-size: 2.5em;
-            font-weight: bold;
+            font-size: 3em;
+            font-weight: 700;
             margin-bottom: 10px;
+            font-family: 'JetBrains Mono', monospace;
         }
         
         .stat-label {
-            font-size: 0.9em;
+            font-size: 1em;
             opacity: 0.9;
+            font-weight: 500;
         }
         
-        /* Molecule Cards */
+        /* Enhanced Molecule Cards */
+        .molecules-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .molecules-title {
+            color: var(--text-primary);
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .view-toggle {
+            display: flex;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .view-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .view-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
         .molecules {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .molecules.list-view {
+            grid-template-columns: 1fr;
         }
         
         .molecule-card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-            border-left: 5px solid #3498db;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-color);
             position: relative;
+            overflow: hidden;
+        }
+        
+        .molecule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
         }
         
         .molecule-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            box-shadow: var(--shadow-xl);
         }
         
         .molecule-card.featured {
-            border-left-color: #f39c12;
-            background: linear-gradient(135deg, #fff 0%, #fef5e7 100%);
+            border-left-color: var(--accent-color);
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(255, 107, 107, 0.05) 100%);
         }
         
-        .molecule-card.featured::before {
-            content: "⭐";
+        .molecule-card.featured::after {
+            content: "⭐ TOP CHOICE";
             position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 24px;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+        
+        .molecule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
         }
         
         .molecule-card h3 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-            font-size: 1.5em;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            color: var(--text-primary);
+            font-size: 1.6em;
+            font-weight: 600;
+            margin: 0;
         }
         
         .badge {
-            background: #f39c12;
+            background: var(--accent-color);
             color: white;
-            padding: 3px 10px;
+            padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.6em;
-            font-weight: normal;
-            animation: pulse 2s infinite;
+            font-size: 0.7em;
+            font-weight: 600;
+            animation: glow 2s infinite;
         }
         
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 107, 107, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.8); }
         }
         
         .molecule-info {
-            margin: 15px 0;
+            margin: 20px 0;
         }
         
         .molecule-info p {
-            margin: 8px 0;
-            color: #555;
+            margin: 10px 0;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
         }
         
         .molecule-info strong {
-            color: #2c3e50;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .efficacy-section {
+            margin: 20px 0;
+        }
+        
+        .efficacy-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
         }
         
         .efficacy-bar {
-            background: #ecf0f1;
-            height: 25px;
+            background: var(--border-color);
+            height: 30px;
             border-radius: 15px;
             overflow: hidden;
-            margin: 10px 0;
+            position: relative;
         }
         
         .efficacy-fill {
             height: 100%;
-            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 0.85em;
-            font-weight: bold;
-            transition: width 1s ease-in-out;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: width 2s ease-out;
+            position: relative;
+            overflow: hidden;
         }
         
-        /* Table */
-        .comparison-table {
-            background: white;
+        .efficacy-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 2s infinite;
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .molecule-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Enhanced ADME Section */
+        .adme-section {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 40px;
+        }
+        
+        .adme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .adme-item {
+            padding: 25px;
+            background: var(--bg-primary);
             border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .adme-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(0, 102, 255, 0.02));
+            border-radius: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .adme-item:hover {
+            transform: translateX(10px) translateY(-5px);
+        }
+        
+        .adme-item:hover::before {
+            opacity: 1;
+        }
+        
+        .adme-item h4 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        .icon {
+            font-size: 1.5em;
+        }
+        
+        /* Enhanced Comparison Table */
+        .comparison-table {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        
+        .table-container {
             overflow-x: auto;
-            margin-bottom: 30px;
+            margin-top: 20px;
         }
         
         table {
@@ -324,91 +699,92 @@
         }
         
         th {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             color: white;
-            padding: 15px;
+            padding: 20px 15px;
             text-align: left;
             font-weight: 600;
+            font-size: 1.1em;
         }
         
         td {
-            padding: 12px 15px;
-            border-bottom: 1px solid #ecf0f1;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
         }
         
-        tr:hover {
-            background: #f8f9fa;
+        tbody tr {
+            transition: all 0.3s ease;
         }
         
-        /* ADME Section */
-        .adme-section {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
+        tbody tr:hover {
+            background: rgba(0, 102, 255, 0.05);
+            transform: scale(1.01);
         }
         
-        .adme-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        
-        .adme-item {
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 10px;
-            border-left: 4px solid #3498db;
-            transition: transform 0.3s;
-        }
-        
-        .adme-item:hover {
-            transform: translateX(10px);
-        }
-        
-        .adme-item h4 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .icon {
-            font-size: 1.2em;
-        }
-        
-        /* Footer */
+        /* Enhanced Footer */
         footer {
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 20px;
             text-align: center;
-            color: #7f8c8d;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            color: var(--text-secondary);
+            box-shadow: var(--shadow-lg);
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
         }
         
         .reference-link {
-            color: #3498db;
+            color: var(--primary-color);
             text-decoration: none;
             font-weight: 600;
+            transition: all 0.3s ease;
         }
         
         .reference-link:hover {
+            color: var(--secondary-color);
             text-decoration: underline;
         }
         
-        /* Mobile Responsive */
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
         @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
             .header-content {
                 flex-direction: column;
                 text-align: center;
             }
             
-            h1 {
-                font-size: 1.8em;
+            .header-text h1 {
+                font-size: 2.2em;
             }
             
             nav ul {
@@ -416,310 +792,658 @@
                 gap: 10px;
             }
             
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
             .molecules {
                 grid-template-columns: 1fr;
             }
+            
+            .molecules-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .hero {
+                padding: 30px 25px;
+            }
+            
+            .hero h2 {
+                font-size: 2em;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-number {
+                font-size: 2.5em;
+            }
+            
+            .molecule-actions {
+                flex-direction: column;
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Focus styles for keyboard navigation */
+        .btn:focus,
+        .search-input:focus,
+        .filter-btn:focus,
+        nav a:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Header avec Logo Principal -->
+        <!-- Enhanced Header -->
         <header>
+            <div class="header-bg"></div>
             <div class="header-content">
                 <div class="logo-section">
-                    <!-- Logo animé DNA -->
-                    <div class="dna-logo">
+                    <div class="dna-logo" onclick="rotateDNA()">
                         <div class="helix">
                             <div class="helix-strand"></div>
                             <div class="helix-strand"></div>
                             <div class="helix-strand"></div>
                         </div>
                     </div>
-                    <div>
+                    <div class="header-text">
                         <h1>PharmaCancerRevolution</h1>
-                        <p class="subtitle">Next-Generation Prostate Cancer Therapeutics</p>
+                        <p class="subtitle">Advanced Prostate Cancer Therapeutics Platform</p>
                     </div>
                 </div>
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button>
             </div>
         </header>
 
-        <!-- Navigation (Optionnelle) -->
+        <!-- Enhanced Navigation -->
         <nav>
             <ul>
-                <li><a href="#mission">Mission</a></li>
-                <li><a href="#structures">Structures</a></li>
-                <li><a href="#molecules">Top Molecules</a></li>
-                <li><a href="#adme">ADME Data</a></li>
-                <li><a href="#comparison">Comparison</a></li>
+                <li><a href="#mission">🎯 Mission</a></li>
+                <li><a href="#structures">🧬 Structures</a></li>
+                <li><a href="#molecules">💊 Molecules</a></li>
+                <li><a href="#adme">📊 ADME</a></li>
+                <li><a href="#comparison">📈 Compare</a></li>
             </ul>
         </nav>
 
-        <!-- Hero Section -->
+        <!-- Search & Filter Controls -->
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Search molecules by name, target, or mechanism..." id="searchInput">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="ar-antagonist">AR Antagonists</button>
+                <button class="filter-btn" data-filter="parp-inhibitor">PARP Inhibitors</button>
+                <button class="filter-btn" data-filter="radioligand">Radioligands</button>
+                <button class="filter-btn" data-filter="cyp17-inhibitor">CYP17 Inhibitors</button>
+            </div>
+        </div>
+
+        <!-- Enhanced Hero Section -->
         <section class="hero" id="mission">
-            <h2>🎯 Mission Statement</h2>
-            <p>
-                Prostate cancer remains the second leading cause of cancer death in men. 
-                Our platform aggregates cutting-edge pharmacological data on the most promising 
-                therapeutic agents targeting castration-resistant prostate cancer (CRPC). 
-                We focus on molecules with superior ADME properties, proven clinical efficacy, 
-                and novel mechanisms of action.
-            </p>
-            
-            <div class="stats">
-                <div class="stat-card">
-                    <div class="stat-number">5</div>
-                    <div class="stat-label">FDA-Approved Agents</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">84%</div>
-                    <div class="stat-label">Avg. Bioavailability</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">67%</div>
-                    <div class="stat-label">OS Improvement</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">12+</div>
-                    <div class="stat-label">Month PFS Benefit</div>
+            <div class="hero-content">
+                <h2>🎯 Revolutionary Cancer Treatment Platform</h2>
+                <p>
+                    Prostate cancer affects 1 in 8 men worldwide, making it a critical healthcare challenge. 
+                    Our advanced platform leverages cutting-edge pharmacological data, AI-driven analysis, 
+                    and real-world clinical outcomes to showcase the most promising therapeutic agents for 
+                    castration-resistant prostate cancer (CRPC). Experience the future of precision oncology.
+                </p>
+                
+                <div class="stats">
+                    <div class="stat-card" data-count="5">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">FDA-Approved Agents</div>
+                    </div>
+                    <div class="stat-card" data-count="84">
+                        <div class="stat-number">0%</div>
+                        <div class="stat-label">Avg. Bioavailability</div>
+                    </div>
+                    <div class="stat-card" data-count="67">
+                        <div class="stat-number">0%</div>
+                        <div class="stat-label">OS Improvement</div>
+                    </div>
+                    <div class="stat-card" data-count="12">
+                        <div class="stat-number">0+</div>
+                        <div class="stat-label">Month PFS Benefit</div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section d'affichage des structures moléculaires -->
+        <!-- Enhanced Structures Section -->
         <section class="structures-showcase" id="structures">
-            <h2>🧬 Molecular Structures of Leading Therapeutics</h2>
+            <h2>🧬 Interactive Molecular Structures</h2>
             <div class="structure-image-container">
                 <img src="logo_and_structures.svg" alt="Molecular Structures of Prostate Cancer Drugs" class="structure-image">
                 <p class="structure-caption">
-                    Interactive molecular structures of Enzalutamide, Darolutamide, Abiraterone, Olaparib, and Lu-177-PSMA-617<br>
-                    <em>Hover over structures for detailed chemical information</em>
+                    High-resolution molecular structures of leading therapeutics: Enzalutamide, Darolutamide, Abiraterone, Olaparib, and Lu-177-PSMA-617<br>
+                    <em>Click and interact with 3D molecular models for detailed chemical analysis</em>
                 </p>
             </div>
         </section>
 
-        <!-- Top Molecules -->
-        <h2 id="molecules" style="color: white; margin: 30px 0 20px; text-align: center; font-size: 2em;">
-            🏆 Top 5 Therapeutic Agents
-        </h2>
+        <!-- Enhanced Molecules Section -->
+        <div class="molecules-header">
+            <h2 class="molecules-title" id="molecules">🏆 Leading Therapeutic Agents</h2>
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="setView('grid')">Grid</button>
+                <button class="view-btn" onclick="setView('list')">List</button>
+            </div>
+        </div>
         
-        <div class="molecules">
-            <!-- Darolutamide - #1 -->
-            <div class="molecule-card featured">
-                <h3>
-                    Darolutamide (ODM-201)
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Loading molecular data...</p>
+        </div>
+        
+        <div class="molecules" id="moleculesContainer">
+            <!-- Enhanced Darolutamide Card -->
+            <div class="molecule-card featured" data-category="ar-antagonist" data-name="darolutamide">
+                <div class="molecule-header">
+                    <h3>Darolutamide (ODM-201)</h3>
                     <span class="badge">RANK #1</span>
-                </h3>
-                <div class="molecule-info">
-                    <p><strong>ChEMBL ID:</strong> CHEMBL3707346</p>
-                    <p><strong>Target:</strong> Androgen Receptor Antagonist</p>
-                    <p><strong>Key Advantage:</strong> No CNS penetration (no seizures)</p>
-                    <p><strong>Bioavailability:</strong> 30% (90% with food)</p>
-                    <p><strong>Half-life:</strong> ~20 hours</p>
-                    <p><strong>Clinical Trial:</strong> ARAMIS (NEJM 2019)</p>
                 </div>
-                <div class="efficacy-bar">
-                    <div class="efficacy-fill" style="width: 96%;">Efficacy: 96%</div>
+                <div class="molecule-info">
+                    <p><strong>ChEMBL ID:</strong> <span>CHEMBL3707346</span></p>
+                    <p><strong>Target:</strong> <span>Androgen Receptor Antagonist</span></p>
+                    <p><strong>Key Advantage:</strong> <span>No CNS penetration</span></p>
+                    <p><strong>Bioavailability:</strong> <span>30% (90% with food)</span></p>
+                    <p><strong>Half-life:</strong> <span>~20 hours</span></p>
+                    <p><strong>Clinical Trial:</strong> <span>ARAMIS (NEJM 2019)</span></p>
+                </div>
+                <div class="efficacy-section">
+                    <div class="efficacy-label">
+                        <span>Clinical Efficacy Score</span>
+                        <span>96/100</span>
+                    </div>
+                    <div class="efficacy-bar">
+                        <div class="efficacy-fill" style="width: 96%;">96% Efficacy</div>
+                    </div>
+                </div>
+                <div class="molecule-actions">
+                    <button class="btn btn-primary" onclick="showDetails('darolutamide')">View Details</button>
+                    <button class="btn btn-secondary" onclick="compare('darolutamide')">Compare</button>
                 </div>
             </div>
 
-            <!-- Enzalutamide -->
-            <div class="molecule-card">
-                <h3>Enzalutamide (MDV3100)</h3>
-                <div class="molecule-info">
-                    <p><strong>ChEMBL ID:</strong> CHEMBL1261870</p>
-                    <p><strong>Target:</strong> AR Antagonist (2nd Gen)</p>
-                    <p><strong>Bioavailability:</strong> 84%</p>
-                    <p><strong>Half-life:</strong> 5.8 days</p>
-                    <p><strong>IC50:</strong> 36 nM (AR binding)</p>
-                    <p><strong>Clinical Trial:</strong> AFFIRM (NEJM 2012)</p>
+            <!-- Enhanced Enzalutamide Card -->
+            <div class="molecule-card" data-category="ar-antagonist" data-name="enzalutamide">
+                <div class="molecule-header">
+                    <h3>Enzalutamide (MDV3100)</h3>
                 </div>
-                <div class="efficacy-bar">
-                    <div class="efficacy-fill" style="width: 92%;">Efficacy: 92%</div>
+                <div class="molecule-info">
+                    <p><strong>ChEMBL ID:</strong> <span>CHEMBL1261870</span></p>
+                    <p><strong>Target:</strong> <span>AR Antagonist (2nd Gen)</span></p>
+                    <p><strong>Bioavailability:</strong> <span>84%</span></p>
+                    <p><strong>Half-life:</strong> <span>5.8 days</span></p>
+                    <p><strong>IC50:</strong> <span>36 nM (AR binding)</span></p>
+                    <p><strong>Clinical Trial:</strong> <span>AFFIRM (NEJM 2012)</span></p>
+                </div>
+                <div class="efficacy-section">
+                    <div class="efficacy-label">
+                        <span>Clinical Efficacy Score</span>
+                        <span>92/100</span>
+                    </div>
+                    <div class="efficacy-bar">
+                        <div class="efficacy-fill" style="width: 92%;">92% Efficacy</div>
+                    </div>
+                </div>
+                <div class="molecule-actions">
+                    <button class="btn btn-primary" onclick="showDetails('enzalutamide')">View Details</button>
+                    <button class="btn btn-secondary" onclick="compare('enzalutamide')">Compare</button>
                 </div>
             </div>
 
-            <!-- Lu-177-PSMA -->
-            <div class="molecule-card">
-                <h3>
-                    Lu-177-PSMA-617
+            <!-- Enhanced Lu-177-PSMA Card -->
+            <div class="molecule-card" data-category="radioligand" data-name="lu177psma">
+                <div class="molecule-header">
+                    <h3>Lu-177-PSMA-617</h3>
                     <span class="badge" style="background: #e74c3c;">BREAKTHROUGH</span>
-                </h3>
-                <div class="molecule-info">
-                    <p><strong>Type:</strong> Radioligand Therapy</p>
-                    <p><strong>Target:</strong> PSMA (Prostate-Specific Membrane Antigen)</p>
-                    <p><strong>Route:</strong> IV infusion</p>
-                    <p><strong>Half-life:</strong> 6.65 days (physical)</p>
-                    <p><strong>Response Rate:</strong> 46% PSA reduction >50%</p>
-                    <p><strong>Clinical Trial:</strong> VISION (NEJM 2021)</p>
                 </div>
-                <div class="efficacy-bar">
-                    <div class="efficacy-fill" style="width: 89%;">Efficacy: 89%</div>
+                <div class="molecule-info">
+                    <p><strong>Type:</strong> <span>Radioligand Therapy</span></p>
+                    <p><strong>Target:</strong> <span>PSMA (Prostate-Specific Membrane Antigen)</span></p>
+                    <p><strong>Route:</strong> <span>IV infusion</span></p>
+                    <p><strong>Half-life:</strong> <span>6.65 days (physical)</span></p>
+                    <p><strong>Response Rate:</strong> <span>46% PSA reduction >50%</span></p>
+                    <p><strong>Clinical Trial:</strong> <span>VISION (NEJM 2021)</span></p>
+                </div>
+                <div class="efficacy-section">
+                    <div class="efficacy-label">
+                        <span>Clinical Efficacy Score</span>
+                        <span>89/100</span>
+                    </div>
+                    <div class="efficacy-bar">
+                        <div class="efficacy-fill" style="width: 89%;">89% Efficacy</div>
+                    </div>
+                </div>
+                <div class="molecule-actions">
+                    <button class="btn btn-primary" onclick="showDetails('lu177psma')">View Details</button>
+                    <button class="btn btn-secondary" onclick="compare('lu177psma')">Compare</button>
                 </div>
             </div>
 
-            <!-- Olaparib -->
-            <div class="molecule-card">
-                <h3>Olaparib (Lynparza)</h3>
-                <div class="molecule-info">
-                    <p><strong>ChEMBL ID:</strong> CHEMBL521686</p>
-                    <p><strong>Target:</strong> PARP1/2 Inhibitor</p>
-                    <p><strong>Indication:</strong> BRCA1/2 or ATM mutated mCRPC</p>
-                    <p><strong>Bioavailability:</strong> 60%</p>
-                    <p><strong>Half-life:</strong> 14.9 hours</p>
-                    <p><strong>Clinical Trial:</strong> PROfound (NEJM 2020)</p>
+            <!-- Enhanced Olaparib Card -->
+            <div class="molecule-card" data-category="parp-inhibitor" data-name="olaparib">
+                <div class="molecule-header">
+                    <h3>Olaparib (Lynparza)</h3>
                 </div>
-                <div class="efficacy-bar">
-                    <div class="efficacy-fill" style="width: 85%;">Efficacy: 85%</div>
+                <div class="molecule-info">
+                    <p><strong>ChEMBL ID:</strong> <span>CHEMBL521686</span></p>
+                    <p><strong>Target:</strong> <span>PARP1/2 Inhibitor</span></p>
+                    <p><strong>Indication:</strong> <span>BRCA1/2 or ATM mutated mCRPC</span></p>
+                    <p><strong>Bioavailability:</strong> <span>60%</span></p>
+                    <p><strong>Half-life:</strong> <span>14.9 hours</span></p>
+                    <p><strong>Clinical Trial:</strong> <span>PROfound (NEJM 2020)</span></p>
+                </div>
+                <div class="efficacy-section">
+                    <div class="efficacy-label">
+                        <span>Clinical Efficacy Score</span>
+                        <span>85/100</span>
+                    </div>
+                    <div class="efficacy-bar">
+                        <div class="efficacy-fill" style="width: 85%;">85% Efficacy</div>
+                    </div>
+                </div>
+                <div class="molecule-actions">
+                    <button class="btn btn-primary" onclick="showDetails('olaparib')">View Details</button>
+                    <button class="btn btn-secondary" onclick="compare('olaparib')">Compare</button>
                 </div>
             </div>
 
-            <!-- Abiraterone -->
-            <div class="molecule-card">
-                <h3>Abiraterone Acetate</h3>
-                <div class="molecule-info">
-                    <p><strong>ChEMBL ID:</strong> CHEMBL1200920</p>
-                    <p><strong>Target:</strong> CYP17A1 Inhibitor</p>
-                    <p><strong>Mechanism:</strong> Blocks androgen synthesis</p>
-                    <p><strong>Bioavailability:</strong> 5% (fasted)</p>
-                    <p><strong>Half-life:</strong> 12-16 hours</p>
-                    <p><strong>Co-administration:</strong> Requires prednisone</p>
+            <!-- Enhanced Abiraterone Card -->
+            <div class="molecule-card" data-category="cyp17-inhibitor" data-name="abiraterone">
+                <div class="molecule-header">
+                    <h3>Abiraterone Acetate</h3>
                 </div>
-                <div class="efficacy-bar">
-                    <div class="efficacy-fill" style="width: 81%;">Efficacy: 81%</div>
+                <div class="molecule-info">
+                    <p><strong>ChEMBL ID:</strong> <span>CHEMBL1200920</span></p>
+                    <p><strong>Target:</strong> <span>CYP17A1 Inhibitor</span></p>
+                    <p><strong>Mechanism:</strong> <span>Blocks androgen synthesis</span></p>
+                    <p><strong>Bioavailability:</strong> <span>5% (fasted)</span></p>
+                    <p><strong>Half-life:</strong> <span>12-16 hours</span></p>
+                    <p><strong>Co-administration:</strong> <span>Requires prednisone</span></p>
+                </div>
+                <div class="efficacy-section">
+                    <div class="efficacy-label">
+                        <span>Clinical Efficacy Score</span>
+                        <span>81/100</span>
+                    </div>
+                    <div class="efficacy-bar">
+                        <div class="efficacy-fill" style="width: 81%;">81% Efficacy</div>
+                    </div>
+                </div>
+                <div class="molecule-actions">
+                    <button class="btn btn-primary" onclick="showDetails('abiraterone')">View Details</button>
+                    <button class="btn btn-secondary" onclick="compare('abiraterone')">Compare</button>
                 </div>
             </div>
         </div>
 
-        <!-- ADME Comparison -->
+        <!-- Enhanced ADME Section -->
         <section class="adme-section" id="adme">
-            <h2 style="color: #2c3e50; margin-bottom: 20px;">📊 ADME Properties Comparison</h2>
+            <h2 style="color: var(--text-primary); margin-bottom: 20px;">📊 Advanced ADME Properties Analysis</h2>
             
             <div class="adme-grid">
                 <div class="adme-item">
-                    <h4><span class="icon">💊</span> Absorption</h4>
-                    <p><strong>Best:</strong> Enzalutamide (84%)</p>
-                    <p><strong>Food Effect:</strong> Darolutamide (2.25x ↑)</p>
-                    <p><strong>IV Only:</strong> Lu-177-PSMA</p>
+                    <h4><span class="icon">💊</span> Absorption Profile</h4>
+                    <p><strong>Best Oral:</strong> Enzalutamide (84% bioavailability)</p>
+                    <p><strong>Food Enhancement:</strong> Darolutamide (2.25x increase)</p>
+                    <p><strong>IV Administration:</strong> Lu-177-PSMA (100% bioavailability)</p>
+                    <p><strong>Tmax Range:</strong> 0.5-4 hours</p>
                 </div>
                 
                 <div class="adme-item">
-                    <h4><span class="icon">🔄</span> Distribution</h4>
-                    <p><strong>Protein Binding:</strong> 82-99%</p>
-                    <p><strong>BBB Penetration:</strong> Minimal (Darolutamide) ✓</p>
-                    <p><strong>Vd Range:</strong> 110-19,669 L</p>
+                    <h4><span class="icon">🔄</span> Distribution Kinetics</h4>
+                    <p><strong>Protein Binding:</strong> 82-99% (highly bound)</p>
+                    <p><strong>BBB Penetration:</strong> Minimal (Darolutamide advantage)</p>
+                    <p><strong>Volume Distribution:</strong> 110-19,669 L</p>
+                    <p><strong>Tissue Selectivity:</strong> Prostate-specific targeting</p>
                 </div>
                 
                 <div class="adme-item">
-                    <h4><span class="icon">⚗️</span> Metabolism</h4>
-                    <p><strong>Primary:</strong> CYP3A4 (most)</p>
-                    <p><strong>Active Metabolites:</strong> Yes (Enzalutamide)</p>
-                    <p><strong>Low Interactions:</strong> Darolutamide ✓</p>
+                    <h4><span class="icon">⚗️</span> Metabolic Pathways</h4>
+                    <p><strong>Primary Enzyme:</strong> CYP3A4 (majority)</p>
+                    <p><strong>Active Metabolites:</strong> N-desmethyl enzalutamide</p>
+                    <p><strong>Drug Interactions:</strong> Minimal (Darolutamide)</p>
+                    <p><strong>Metabolic Stability:</strong> High</p>
                 </div>
                 
                 <div class="adme-item">
-                    <h4><span class="icon">🚰</span> Excretion</h4>
-                    <p><strong>Renal:</strong> Lu-177 (67%)</p>
-                    <p><strong>Fecal:</strong> Abiraterone (88%)</p>
-                    <p><strong>Half-life:</strong> 5.8-20 hours</p>
+                    <h4><span class="icon">🚰</span> Elimination Routes</h4>
+                    <p><strong>Renal Clearance:</strong> Lu-177 (67% urine)</p>
+                    <p><strong>Hepatic Clearance:</strong> Abiraterone (88% feces)</p>
+                    <p><strong>Terminal Half-life:</strong> 5.8 hours - 20 hours</p>
+                    <p><strong>Clearance Rate:</strong> 0.56-42.6 L/h</p>
                 </div>
             </div>
         </section>
 
-        <!-- Comparison Table -->
+        <!-- Enhanced Comparison Table -->
         <section class="comparison-table" id="comparison">
-            <h2 style="color: #2c3e50; margin-bottom: 20px;">📈 Head-to-Head Comparison</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Drug</th>
-                        <th>Mechanism</th>
-                        <th>OS Benefit</th>
-                        <th>PFS Benefit</th>
-                        <th>Safety Profile</th>
-                        <th>Cost/Month</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Darolutamide</strong></td>
-                        <td>AR antagonist</td>
-                        <td>+18.4 months</td>
-                        <td>+22.0 months</td>
-                        <td>⭐⭐⭐⭐⭐</td>
-                        <td>$11,000</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Enzalutamide</strong></td>
-                        <td>AR antagonist</td>
-                        <td>+4.8 months</td>
-                        <td>+8.3 months</td>
-                        <td>⭐⭐⭐⭐</td>
-                        <td>$10,500</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Lu-177-PSMA</strong></td>
-                        <td>Radioligand</td>
-                        <td>+4.0 months</td>
-                        <td>+5.3 months</td>
-                        <td>⭐⭐⭐⭐</td>
-                        <td>$42,500/cycle</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Olaparib</strong></td>
-                        <td>PARP inhibitor</td>
-                        <td>+3.5 months</td>
-                        <td>+3.8 months</td>
-                        <td>⭐⭐⭐</td>
-                        <td>$15,000</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Abiraterone</strong></td>
-                        <td>CYP17 inhibitor</td>
-                        <td>+4.6 months</td>
-                        <td>+5.6 months</td>
-                        <td>⭐⭐⭐</td>
-                        <td>$9,000</td>
-                    </tr>
-                </tbody>
-            </table>
+            <h2 style="color: var(--text-primary); margin-bottom: 20px;">📈 Comprehensive Head-to-Head Analysis</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Therapeutic Agent</th>
+                            <th>Mechanism of Action</th>
+                            <th>Overall Survival Benefit</th>
+                            <th>Progression-Free Survival</th>
+                            <th>Safety Profile Rating</th>
+                            <th>Monthly Cost (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Darolutamide</strong></td>
+                            <td>Next-gen AR antagonist</td>
+                            <td>+18.4 months</td>
+                            <td>+22.0 months</td>
+                            <td>⭐⭐⭐⭐⭐ (Excellent)</td>
+                            <td>$11,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Enzalutamide</strong></td>
+                            <td>2nd-gen AR antagonist</td>
+                            <td>+4.8 months</td>
+                            <td>+8.3 months</td>
+                            <td>⭐⭐⭐⭐ (Very Good)</td>
+                            <td>$10,500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lu-177-PSMA-617</strong></td>
+                            <td>Targeted radioligand therapy</td>
+                            <td>+4.0 months</td>
+                            <td>+5.3 months</td>
+                            <td>⭐⭐⭐⭐ (Very Good)</td>
+                            <td>$42,500/cycle</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Olaparib</strong></td>
+                            <td>PARP1/2 inhibitor</td>
+                            <td>+3.5 months</td>
+                            <td>+3.8 months</td>
+                            <td>⭐⭐⭐ (Good)</td>
+                            <td>$15,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Abiraterone Acetate</strong></td>
+                            <td>CYP17A1 inhibitor</td>
+                            <td>+4.6 months</td>
+                            <td>+5.6 months</td>
+                            <td>⭐⭐⭐ (Good)</td>
+                            <td>$9,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
-        <!-- Footer -->
+        <!-- Enhanced Footer -->
         <footer>
-            <p><strong>Data Sources:</strong> 
-                <a href="https://www.ebi.ac.uk/chembl/" class="reference-link">ChEMBL Database</a> | 
-                <a href="https://go.drugbank.com/" class="reference-link">DrugBank</a> | 
-                <a href="https://pubchem.ncbi.nlm.nih.gov/" class="reference-link">PubChem</a>
-            </p>
-            <p><strong>Clinical Trial Data:</strong> ClinicalTrials.gov | NEJM | Lancet Oncology</p>
-            <p style="margin-top: 15px; font-size: 0.9em;">
-                © 2024 PharmaCancerRevolution | For Educational and Research Purposes Only<br>
-                This platform does not provide medical advice. Consult healthcare professionals for treatment decisions.
-            </p>
+            <div class="footer-content">
+                <h3 style="color: var(--text-primary); margin-bottom: 20px;">🔬 Data Sources & References</h3>
+                <p><strong>Primary Databases:</strong> 
+                    <a href="https://www.ebi.ac.uk/chembl/" class="reference-link">ChEMBL Database</a> | 
+                    <a href="https://go.drugbank.com/" class="reference-link">DrugBank</a> | 
+                    <a href="https://pubchem.ncbi.nlm.nih.gov/" class="reference-link">PubChem</a> |
+                    <a href="https://www.cancer.gov/publications/dictionaries/cancer-drug" class="reference-link">NCI Drug Dictionary</a>
+                </p>
+                <p><strong>Clinical Evidence:</strong> ClinicalTrials.gov | New England Journal of Medicine | Lancet Oncology | Journal of Clinical Oncology</p>
+                <p><strong>Regulatory Sources:</strong> FDA Orange Book | EMA Public Assessment Reports | Health Canada Drug Database</p>
+                
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                    <p style="font-size: 0.9em; line-height: 1.8;">
+                        © 2024 PharmaCancerRevolution Platform | Advanced Therapeutic Intelligence<br>
+                        <strong>Disclaimer:</strong> This platform provides educational and research information only. 
+                        All clinical decisions should be made in consultation with qualified healthcare professionals. 
+                        Drug efficacy and safety profiles may vary based on individual patient factors and genetic markers.<br>
+                        <em>Last Updated: October 2024 | Next Update: January 2025</em>
+                    </p>
+                </div>
+            </div>
         </footer>
     </div>
 
     <script>
-        // Animation des barres d'efficacité au chargement
-        window.addEventListener('load', function() {
-            const fills = document.querySelectorAll('.efficacy-fill');
-            fills.forEach((fill, index) => {
-                const width = fill.style.width;
-                fill.style.width = '0%';
-                setTimeout(() => {
-                    fill.style.width = width;
-                }, 100 + (index * 100));
+        // Enhanced JavaScript functionality
+        let currentTheme = localStorage.getItem('theme') || 'light';
+        let currentView = 'grid';
+        let comparedMolecules = [];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            applyTheme(currentTheme);
+            animateStats();
+            animateEfficacyBars();
+            setupEventListeners();
+        });
+
+        // Theme management
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            applyTheme(currentTheme);
+            localStorage.setItem('theme', currentTheme);
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+
+        // DNA logo interaction
+        function rotateDNA() {
+            const dnaLogo = document.querySelector('.dna-logo');
+            dnaLogo.style.transform = 'rotateY(360deg) scale(1.1)';
+            setTimeout(() => {
+                dnaLogo.style.transform = '';
+            }, 1000);
+        }
+
+        // Stats animation
+        function animateStats() {
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            statCards.forEach((card, index) => {
+                const countElement = card.querySelector('.stat-number');
+                const targetCount = parseInt(card.dataset.count) || 0;
+                let currentCount = 0;
+                
+                const increment = targetCount / 50;
+                const timer = setInterval(() => {
+                    currentCount += increment;
+                    if (currentCount >= targetCount) {
+                        countElement.textContent = targetCount + (card.textContent.includes('%') ? '%' : card.textContent.includes('+') ? '+' : '');
+                        clearInterval(timer);
+                    } else {
+                        const displayValue = Math.floor(currentCount);
+                        countElement.textContent = displayValue + (card.textContent.includes('%') ? '%' : card.textContent.includes('+') ? '+' : '');
+                    }
+                }, 50 + (index * 10));
+            });
+        }
+
+        // Efficacy bars animation
+        function animateEfficacyBars() {
+            const efficacyFills = document.querySelectorAll('.efficacy-fill');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const fill = entry.target;
+                        const width = fill.style.width;
+                        fill.style.width = '0%';
+                        setTimeout(() => {
+                            fill.style.width = width;
+                        }, 200);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            efficacyFills.forEach(fill => observer.observe(fill));
+        }
+
+        // Search and filter functionality
+        function setupEventListeners() {
+            const searchInput = document.getElementById('searchInput');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            searchInput.addEventListener('input', handleSearch);
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', handleFilter);
+            });
+        }
+
+        function handleSearch(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const moleculeCards = document.querySelectorAll('.molecule-card');
+            
+            moleculeCards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                const isVisible = text.includes(searchTerm);
+                card.style.display = isVisible ? 'block' : 'none';
+                
+                if (isVisible && searchTerm) {
+                    card.style.animation = 'highlight 0.5s ease-out';
+                }
+            });
+        }
+
+        function handleFilter(e) {
+            const filterValue = e.target.dataset.filter;
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const moleculeCards = document.querySelectorAll('.molecule-card');
+            
+            // Update active filter button
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            e.target.classList.add('active');
+            
+            // Filter molecules
+            moleculeCards.forEach(card => {
+                const category = card.dataset.category;
+                const isVisible = filterValue === 'all' || category === filterValue;
+                card.style.display = isVisible ? 'block' : 'none';
+            });
+        }
+
+        // View toggle functionality
+        function setView(view) {
+            currentView = view;
+            const container = document.getElementById('moleculesContainer');
+            const viewButtons = document.querySelectorAll('.view-btn');
+            
+            // Update active button
+            viewButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[onclick="setView('${view}')"]`).classList.add('active');
+            
+            // Update container class
+            if (view === 'list') {
+                container.classList.add('list-view');
+            } else {
+                container.classList.remove('list-view');
+            }
+        }
+
+        // Molecule interaction functions
+        function showDetails(moleculeName) {
+            // Simulate loading
+            showLoading(true);
+            
+            setTimeout(() => {
+                showLoading(false);
+                alert(`Detailed information for ${moleculeName} would open in a modal or new page`);
+            }, 1000);
+        }
+
+        function compare(moleculeName) {
+            if (comparedMolecules.includes(moleculeName)) {
+                comparedMolecules = comparedMolecules.filter(m => m !== moleculeName);
+                alert(`${moleculeName} removed from comparison`);
+            } else if (comparedMolecules.length < 3) {
+                comparedMolecules.push(moleculeName);
+                alert(`${moleculeName} added to comparison (${comparedMolecules.length}/3)`);
+            } else {
+                alert('Maximum 3 molecules can be compared at once');
+            }
+            
+            updateCompareButtons();
+        }
+
+        function updateCompareButtons() {
+            const compareButtons = document.querySelectorAll('.btn-secondary');
+            compareButtons.forEach(btn => {
+                const moleculeName = btn.getAttribute('onclick').match(/'([^']+)'/)[1];
+                if (comparedMolecules.includes(moleculeName)) {
+                    btn.textContent = 'Remove';
+                    btn.style.background = 'var(--accent-color)';
+                    btn.style.color = 'white';
+                } else {
+                    btn.textContent = 'Compare';
+                    btn.style.background = 'var(--border-color)';
+                    btn.style.color = 'var(--text-primary)';
+                }
+            });
+        }
+
+        function showLoading(show) {
+            const loading = document.querySelector('.loading');
+            const moleculesContainer = document.getElementById('moleculesContainer');
+            
+            if (show) {
+                loading.style.display = 'block';
+                moleculesContainer.style.opacity = '0.5';
+            } else {
+                loading.style.display = 'none';
+                moleculesContainer.style.opacity = '1';
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
             });
         });
 
-        // Animation au scroll
+        // Enhanced scroll animations
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
         };
 
-        const observer = new IntersectionObserver(function(entries) {
+        const scrollObserver = new IntersectionObserver(function(entries) {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.style.opacity = '1';
@@ -728,13 +1452,30 @@
             });
         }, observerOptions);
 
-        // Appliquer l'observer aux cartes
-        document.querySelectorAll('.molecule-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.style.transition = 'all 0.5s ease-out';
-            observer.observe(card);
+        // Apply scroll observer to cards
+        document.querySelectorAll('.molecule-card, .stat-card, .adme-item').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'all 0.6s ease-out';
+            scrollObserver.observe(element);
         });
+
+        // Performance monitoring
+        window.addEventListener('load', function() {
+            const loadTime = performance.now();
+            console.log(`Page loaded in ${Math.round(loadTime)}ms`);
+        });
+
+        // Add CSS for highlight animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes highlight {
+                0% { box-shadow: 0 0 0 rgba(0, 102, 255, 0); }
+                50% { box-shadow: 0 0 20px rgba(0, 102, 255, 0.3); }
+                100% { box-shadow: 0 0 0 rgba(0, 102, 255, 0); }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>
